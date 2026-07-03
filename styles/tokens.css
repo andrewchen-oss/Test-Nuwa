@@ -1,0 +1,109 @@
+/* ── Nuwa Design System Tokens ──────────────────────────────────────────────
+ * [INPUT]: 无外部依赖, 纯 CSS 变量声明
+ * [OUTPUT]: 全局 CSS 变量 (OKLCH 颜色/字体/间距/圆角/阴影/毛玻璃/动效), light/dark 双主题
+ * [POS]: styles 的核心 token 层, 被 index.css 导入, 驱动整个 Nuwa DS 色彩系统
+ * [PROTOCOL]: 变更时更新此头部, 然后检查 CLAUDE.md
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* ── 字体 ──────────────────────────────────────────────────────────── */
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* ── 字号 ──────────────────────────────────────────────────────────── */
+  --text-2xl: 3.25rem;
+  --text-xl: 2.25rem;
+  --text-lg: 1.625rem;
+  --text-md: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* ── 圆角 ──────────────────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ── 阴影 ──────────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-md: 0 2px 8px oklch(0 0 0 / 0.06), 0 0 1px oklch(0 0 0 / 0.04);
+  --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.08), 0 0 1px oklch(0 0 0 / 0.04);
+
+  /* ── 动效 ──────────────────────────────────────────────────────────── */
+  --duration-fast: 0.12s;
+  --duration-normal: 0.2s;
+  --duration-slow: 0.3s;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+
+  /* ── shadcn 圆角基准 ──────────────────────────────────────────────── */
+  --radius: 0.5rem;
+
+  /* ── 容器 ──────────────────────────────────────────────────────────── */
+  --container-max: 1300px;
+  --container-narrow: 800px;
+
+  /* ── Tailwind 色彩映射 (供 bg-background 等原子类使用) ────────────── */
+  --color-background: var(--nuwa-bg);
+  --color-foreground: var(--nuwa-fg);
+  --color-muted: var(--nuwa-fg-subtle);
+  --color-muted-foreground: var(--nuwa-fg-muted);
+  --color-accent: var(--nuwa-accent);
+  --color-accent-foreground: oklch(1 0 0);  /* 在 accent 背景上始终用白色, accent 是饱和暖红 */
+  --color-destructive: var(--nuwa-error);
+  --color-border: var(--nuwa-border);
+  --color-input: var(--nuwa-border);
+  --color-ring: var(--nuwa-accent-muted);
+  --color-primary: var(--nuwa-fg);
+  --color-primary-foreground: var(--nuwa-bg);
+  --color-secondary: var(--nuwa-bg-elevated);
+  --color-secondary-foreground: var(--nuwa-fg);
+  --color-card: var(--nuwa-bg-elevated);
+  --color-card-foreground: var(--nuwa-fg);
+  --color-popover: var(--nuwa-bg-elevated);
+  --color-popover-foreground: var(--nuwa-fg);
+}
+
+/* ── Light Mode ──────────────────────────────────────────────────────── */
+:root {
+  --nuwa-bg: oklch(0.97 0.003 80);
+  --nuwa-bg-elevated: oklch(0.95 0.004 80);
+  --nuwa-fg: oklch(0.15 0.005 80);
+  --nuwa-fg-muted: oklch(0.15 0.005 80 / 0.55);
+  --nuwa-fg-subtle: oklch(0.15 0.005 80 / 0.35);
+  --nuwa-accent: oklch(0.55 0.15 25);
+  --nuwa-accent-muted: oklch(0.55 0.15 25 / 0.12);
+  --nuwa-accent-subtle: oklch(0.55 0.15 25 / 0.06);
+  --nuwa-border: oklch(0.15 0.005 80 / 0.08);
+  --nuwa-border-strong: oklch(0.15 0.005 80 / 0.15);
+  --nuwa-glass: oklch(0.97 0.003 80 / 0.8);
+  --nuwa-success: oklch(0.60 0.15 155);
+  --nuwa-warning: oklch(0.70 0.15 85);
+  --nuwa-error: oklch(0.55 0.20 25);
+  --nuwa-info: oklch(0.55 0.10 250);
+  --shadow-glow: 0 0 20px oklch(0.55 0.15 25 / 0.12);
+}
+
+/* ── Dark Mode ───────────────────────────────────────────────────────── */
+.dark {
+  --nuwa-bg: oklch(0.13 0.008 80);
+  --nuwa-bg-elevated: oklch(0.16 0.01 80);
+  --nuwa-fg: oklch(0.93 0.005 80);
+  --nuwa-fg-muted: oklch(0.93 0.005 80 / 0.55);
+  --nuwa-fg-subtle: oklch(0.93 0.005 80 / 0.35);
+  --nuwa-accent: oklch(0.65 0.18 25);
+  --nuwa-accent-muted: oklch(0.65 0.18 25 / 0.15);
+  --nuwa-accent-subtle: oklch(0.65 0.18 25 / 0.08);
+  --nuwa-border: oklch(0.93 0.005 80 / 0.08);
+  --nuwa-border-strong: oklch(0.93 0.005 80 / 0.15);
+  --nuwa-glass: oklch(0.13 0.008 80 / 0.8);
+  --nuwa-success: oklch(0.70 0.15 155);
+  --nuwa-warning: oklch(0.75 0.15 85);
+  --nuwa-error: oklch(0.65 0.22 25);
+  --nuwa-info: oklch(0.65 0.12 250);
+  --shadow-glow: 0 0 20px oklch(0.65 0.18 25 / 0.15);
+}

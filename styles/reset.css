@@ -1,0 +1,40 @@
+/* ── Reset + Geist Font Loading ─────────────────────────────────────────────
+ * [INPUT]: 依赖 public/fonts/ 的 Geist 可变字体 woff2 文件
+ * [OUTPUT]: 基础 reset 规则 + @font-face 字体加载
+ * [POS]: styles 的 reset 层, 被 index.css 导入
+ * [PROTOCOL]: 变更时更新此头部, 然后检查 CLAUDE.md
+ */
+
+/* ── Geist Variable Fonts ────────────────────────────────────────────── */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    border-color: var(--nuwa-border);
+    outline-color: var(--nuwa-accent-muted);
+  }
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    background-color: var(--nuwa-bg);
+    color: var(--nuwa-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

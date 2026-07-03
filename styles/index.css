@@ -1,0 +1,14 @@
+/* ── Nuwa Design System Entry ───────────────────────────────────────────────
+ * [INPUT]: 依赖 tailwindcss, tw-animate-css, shadcn/tailwind.css,
+ *          ./reset.css, ./tokens.css, ./utilities.css
+ * [OUTPUT]: 完整 CSS 入口, 聚合 Tailwind + shadcn + Nuwa tokens
+ * [POS]: styles 的入口文件, 被 main.tsx 导入, 是整个样式系统的唯一入口
+ * [PROTOCOL]: 变更时更新此头部, 然后检查 CLAUDE.md
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./reset.css";
+@import "./tokens.css";
+@import "./utilities.css";
