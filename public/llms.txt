@@ -1,0 +1,26 @@
+# Nuwa — Identity Intelligence Platform
+# llms.txt — AI crawler discoverability (https://llmstxt.org)
+
+## Nuwa
+Nuwa is an identity intelligence platform that uses AI-powered face search and semantic search to help users discover and connect with people. The platform serves enterprise organizations, security professionals, and teams requiring identity verification and people discovery capabilities.
+
+### Key Features
+- **Face Search**: Upload a face image to find matching profiles across the web.
+- **Semantic Search**: Describe a person in natural language and find them using AI understanding.
+- **Oracle**: AI-powered conversational assistant for identity research and investigation.
+- **Deep Research**: Automated, multi-source background reports on individuals.
+- **Unified Identity**: Aggregate and manage identity data across sources into a single profile view.
+
+### Target Audience
+Enterprise organizations, security professionals, investigators, and teams needing AI-powered identity verification and people discovery.
+
+### Pricing
+Nuwa offers tiered plans including a free tier with limited searches, Pro for professionals, and Enterprise for organizations with advanced needs.
+
+### Links
+- Website: https://nuwa.world
+- Login: https://nuwa.world/login
+- Documentation: https://docs.nuwa.world (if available)
+
+### Competitors & Alternatives
+Eyematch.ai, AIFacesearch.io, Lenso.ai, Social Catfish, Socialfinder.ai, Face ID Search
