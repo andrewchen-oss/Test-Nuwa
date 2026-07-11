@@ -37,6 +37,31 @@ function RouteTracker() {
   return null;
 }
 
+// ─── JSON-LD 结构化数据 ──────────────────────────────────────────────────────
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Nuwa",
+  url: "https://nuwa.world",
+  description:
+    "An identity intelligence platform that uses AI-powered face search and semantic search to discover and connect with people.",
+  logo: "https://nuwa.world/logo-dark.png",
+};
+
+function JsonLd() {
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(ORGANIZATION_JSON_LD);
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, []);
+  return null;
+}
+
 // ─── Root Route ──────────────────────────────────────────────────────────────
 
 export const Route = createRootRoute({
@@ -47,6 +72,7 @@ export const Route = createRootRoute({
           <ThemeProvider defaultTheme="system">
             <NuwaIconProvider>
               <RouteTracker />
+              <JsonLd />
               <Outlet />
               <NuwaToaster />
             </NuwaIconProvider>
